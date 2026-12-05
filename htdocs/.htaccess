@@ -1,0 +1,31 @@
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Block direct access to protected directories
+    RewriteRule ^(config|includes|providers|cache)/ - [F,L]
+
+    # Clean URLs for legal & info pages
+    RewriteRule ^about/?$ pages/about.php [L]
+    RewriteRule ^contact/?$ pages/contact.php [L]
+    RewriteRule ^privacy/?$ pages/privacy.php [L]
+    RewriteRule ^terms/?$ pages/terms.php [L]
+    RewriteRule ^dmca/?$ pages/dmca.php [L]
+
+    # Clean SEO URLs for platform pages
+    RewriteRule ^(youtube|instagram|facebook|twitter|tiktok|pinterest|vimeo|dailymotion|direct)-downloader/?$ pages/platform.php?p=$1 [L,QSA]
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>

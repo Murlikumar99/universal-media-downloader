@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /providers/
+Disallow: /cache/
+
+Sitemap: https://your-domain.infinityfreeapp.com/sitemap.xml
